@@ -44,7 +44,7 @@ export function SolarSystem({ projects }: { projects: Project[] }) {
       const f = 1000;
       const tilt = 0.32;
       const rMin = Math.max(180, w * 0.18);
-      const rMax = w * 0.85;
+      const rMax = w * 0.72;
       const radius = (i: number) => rMin + ((rMax - rMin) * i) / Math.max(1, n - 1);
       const project = (a: number, r: number) => {
         const X = Math.cos(a) * r;
