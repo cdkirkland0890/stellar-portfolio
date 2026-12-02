@@ -255,9 +255,9 @@ body { font-family: var(--font-sans); }
 .planet-spin { animation: planet-spin 12s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .planet-float, .planet-spin { animation: none; } }
 .galaxy-portal-shell {
-  position: fixed;
+  position: absolute;
   top: 50%;
-  right: max(1.5rem, calc((100vw - 72rem) / 2 + 2rem));
+  right: 2rem;
   z-index: 20;
   width: clamp(4.5rem, 18vw, 15rem);
   aspect-ratio: 1;
