@@ -88,7 +88,7 @@ export default function Home() {
 
       <main id="work" className="relative z-10 pb-32">
         <div className="reveal mx-auto mb-4 flex max-w-6xl items-end justify-between px-6">
-          <h2 className="text-3xl font-light sm:text-4xl">Selected projects</h2>
+          <h2 className="text-3xl font-light sm:text-4xl">Explore the planets with your cursor </h2>
         </div>
         <SolarSystem projects={projects} />
       </main>

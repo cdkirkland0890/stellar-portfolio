@@ -52,8 +52,11 @@ export default function AboutPage() {
                 ideas behind them.
               </p>
               <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
-                I bring design and development together to create clear,
-                considered digital experiences.
+                I&apos;m a website designer and software engineer passionate about creating modern, intuitive, and engaging digital experiences. I enjoy combining creative design with technical problem-solving to build websites and applications that are not only visually appealing but also functional, responsive, and user-focused.
+
+                With a background in leadership, coaching, and organizational development, I bring a unique perspective to software development—one built on discipline, adaptability, attention to detail, and a commitment to continuous improvement. I approach every project with the mindset of solving problems, exploring new technologies, and turning ideas into practical solutions.
+
+                My goal is to create digital experiences that make an impact, challenge conventional design, and bring functionality and creativity together. I&apos;m constantly learning, building, and refining my craft as I grow as a designer and software engineer.
               </p>
               <Link
                 href="/#home"
