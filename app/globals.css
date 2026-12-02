@@ -200,6 +200,14 @@ body { font-family: var(--font-sans); }
   visibility: visible;
   pointer-events: auto;
 }
+.static-navbar {
+  transition: opacity 220ms ease, visibility 220ms;
+}
+body:has(.floating-navbar.navbar-visible) .static-navbar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 .navbar-container {
   position: relative;
   display: flex;
@@ -247,7 +255,7 @@ body { font-family: var(--font-sans); }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .floating-navbar, .nav-slider, .nav-link { transition: none; }
+  .floating-navbar, .static-navbar, .nav-slider, .nav-link { transition: none; }
 }
 @keyframes planet-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
 @keyframes planet-spin { to { background-position: 200px 0 } }

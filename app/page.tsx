@@ -57,7 +57,7 @@ export default function Home() {
 
       <section className="relative h-[180vh]">
         <header id="home" className="sticky top-0 z-10 mx-auto flex h-screen max-w-6xl flex-col px-6">
-          <div className="mt-4 flex items-center justify-between rounded-full border border-border/60 bg-card/50 px-6 py-3 backdrop-blur-xl">
+          <div className="static-navbar mt-4 flex items-center justify-between rounded-full border border-border/60 bg-card/50 px-6 py-3 backdrop-blur-xl">
             <span className="font-medium tracking-wide">COREY<span className="text-primary">.</span>KIRKLAND</span>
             <nav
               aria-label="Portfolio sections"

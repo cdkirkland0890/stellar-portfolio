@@ -16,7 +16,7 @@ export default function AboutPage() {
       <Navbar />
 
       <header className="relative z-10 mx-auto max-w-6xl px-6">
-        <div className="mt-4 flex items-center justify-between rounded-full border border-border/60 bg-card/50 px-6 py-3 backdrop-blur-xl">
+        <div className="static-navbar mt-4 flex items-center justify-between rounded-full border border-border/60 bg-card/50 px-6 py-3 backdrop-blur-xl">
           <Link href="/#home" className="font-medium tracking-wide">
             COREY<span className="text-primary">.</span>KIRKLAND
           </Link>
