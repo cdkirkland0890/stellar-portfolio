@@ -254,5 +254,72 @@ body { font-family: var(--font-sans); }
 .planet-float { animation: planet-float 7s ease-in-out infinite; }
 .planet-spin { animation: planet-spin 12s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .planet-float, .planet-spin { animation: none; } }
+.galaxy-portal {
+  position: fixed;
+  top: 50%;
+  right: max(1.5rem, calc((100vw - 72rem) / 2 + 2rem));
+  z-index: 1;
+  width: clamp(4.5rem, 18vw, 15rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+.galaxy-nebula {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, oklch(0.98 0.08 85) 0 1.5%, transparent 4%),
+    radial-gradient(ellipse at 34% 43%, oklch(0.75 0.2 305 / 0.9), transparent 38%),
+    radial-gradient(ellipse at 65% 58%, oklch(0.72 0.18 205 / 0.85), transparent 44%),
+    radial-gradient(circle at 50% 50%, oklch(0.2 0.12 270), oklch(0.12 0.04 270) 68%, transparent 72%);
+  box-shadow: 0 0 2rem oklch(0.7 0.18 285 / 0.45), inset 0 0 1.5rem oklch(0.8 0.12 230 / 0.35);
+}
+.galaxy-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: oklch(0.98 0.08 80);
+  box-shadow: 0 0 0.75rem 0.25rem oklch(0.9 0.16 55 / 0.8), 0 0 2rem 0.6rem oklch(0.78 0.2 295 / 0.65);
+  transform: translate(-50%, -50%);
+}
+.galaxy-orbit {
+  position: absolute;
+  inset: 25% 1%;
+  border: 1px solid oklch(0.85 0.12 285 / 0.75);
+  border-radius: 50%;
+  box-shadow: 0 0 0.75rem oklch(0.7 0.18 285 / 0.45);
+  transform: rotate(-24deg) scaleY(0.38);
+}
+.galaxy-orbit-near { animation: galaxy-orbit 18s linear infinite; }
+.galaxy-orbit-far {
+  inset: 30% -3%;
+  border-color: oklch(0.78 0.12 205 / 0.55);
+  transform: rotate(38deg) scaleY(0.52);
+  animation: galaxy-orbit 26s linear infinite reverse;
+}
+.galaxy-star {
+  position: absolute;
+  width: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0.5rem 1px oklch(0.95 0.08 220 / 0.9);
+  animation: galaxy-twinkle 2.8s ease-in-out infinite alternate;
+}
+.galaxy-star:nth-of-type(1) { top: 18%; left: 24%; }
+.galaxy-star:nth-of-type(2) { top: 76%; left: 22%; animation-delay: -1.2s; }
+.galaxy-star:nth-of-type(3) { top: 20%; right: 19%; animation-delay: -0.6s; }
+.galaxy-star:nth-of-type(4) { right: 16%; bottom: 24%; animation-delay: -1.8s; }
+@keyframes galaxy-orbit { to { rotate: 360deg; } }
+@keyframes galaxy-twinkle { to { opacity: 0.25; scale: 0.7; } }
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-portal { transform: translateY(-50%) !important; opacity: 0.75 !important; }
+  .galaxy-orbit-near, .galaxy-orbit-far, .galaxy-star { animation: none; }
+}
 .sun { background: radial-gradient(circle at 60% 45%, oklch(0.95 0.12 85), oklch(0.78 0.2 55) 35%, oklch(0.6 0.22 35) 75%, oklch(0.45 0.18 30) 100%); box-shadow: 0 0 80px 10px oklch(0.8 0.17 70 / 0.45), 0 0 200px 40px oklch(0.7 0.18 50 / 0.2); animation: sun-pulse 6s ease-in-out infinite; }
 @keyframes sun-pulse { 50% { box-shadow: 0 0 100px 20px oklch(0.8 0.17 70 / 0.55), 0 0 240px 60px oklch(0.7 0.18 50 / 0.25); } }

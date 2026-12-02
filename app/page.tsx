@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
+import { GalaxyPortal } from "@/components/GalaxyPortal";
 import { Starfield } from "@/components/Starfield";
 import { SolarSystem } from "@/components/SolarSystem";
 
@@ -46,6 +47,7 @@ export default function Home() {
       <Starfield />
       <Navbar />
       <div className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-gradient-primary" style={{ transform: `scaleX(${scroll / docH})` }} />
+      <GalaxyPortal scroll={scroll} />
       <div
         className="pointer-events-none fixed inset-0 -z-0 transition-[background] duration-500"
         style={{ background: `radial-gradient(600px circle at ${mouse.x}% ${mouse.y}%, var(--glow), transparent 60%)` }}
@@ -69,7 +71,7 @@ export default function Home() {
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/40 px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-muted-foreground backdrop-blur">
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Design · Development · Experience
           </p>
-          <h1 className="max-w-4xl text-5xl font-light leading-[1.05] tracking-tight sm:text-7xl">
+          <h1 className="max-w-[68vw] text-5xl font-light leading-[1.05] tracking-tight sm:text-7xl sm:max-w-[72%]">
             Designing calm, <span className="text-gradient font-normal">future‑ready</span> digital experiences.
           </h1>
           <p className="mt-8 max-w-xl text-lg text-muted-foreground">
