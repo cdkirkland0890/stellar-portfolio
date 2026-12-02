@@ -21,13 +21,37 @@ const projects = [
 export default function Home() {
   const [mouse, setMouse] = useState({ x: 50, y: 30 });
   const [scroll, setScroll] = useState(0);
+  const [isPortalVisible, setIsPortalVisible] = useState(true);
 
   useEffect(() => {
+    const home = document.getElementById("home");
+    const work = document.getElementById("work");
     const onMove = (e: globalThis.MouseEvent) =>
       setMouse({ x: (e.clientX / window.innerWidth) * 100, y: (e.clientY / window.innerHeight) * 100 });
-    const onScroll = () => setScroll(window.scrollY);
+    const updatePortalVisibility = () => {
+      const homeBounds = home?.getBoundingClientRect();
+      const workBounds = work?.getBoundingClientRect();
+      const portalSize = Math.min(240, Math.max(72, window.innerWidth * 0.18));
+      const portalBottom = window.innerHeight / 2 + portalSize / 2 + 40;
+      setIsPortalVisible(
+        Boolean(
+          homeBounds &&
+            workBounds &&
+            homeBounds.bottom > 0 &&
+            homeBounds.top < window.innerHeight &&
+            workBounds.top > portalBottom,
+        ),
+      );
+    };
+    const onScroll = () => {
+      setScroll(window.scrollY);
+      updatePortalVisibility();
+    };
     window.addEventListener("mousemove", onMove);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updatePortalVisibility);
+    updatePortalVisibility();
+
     const io = new IntersectionObserver(
       (entries) => entries.forEach((en) => en.isIntersecting && en.target.classList.add("is-visible")),
       { threshold: 0.15 },
@@ -36,6 +60,7 @@ export default function Home() {
     return () => {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", updatePortalVisibility);
       io.disconnect();
     };
   }, []);
@@ -47,7 +72,7 @@ export default function Home() {
       <Starfield />
       <Navbar />
       <div className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-gradient-primary" style={{ transform: `scaleX(${scroll / docH})` }} />
-      <GalaxyPortal />
+      {isPortalVisible && <GalaxyPortal />}
       <div
         className="pointer-events-none fixed inset-0 -z-0 transition-[background] duration-500"
         style={{ background: `radial-gradient(600px circle at ${mouse.x}% ${mouse.y}%, var(--glow), transparent 60%)` }}

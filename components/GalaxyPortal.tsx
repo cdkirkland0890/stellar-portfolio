@@ -22,12 +22,13 @@ export function GalaxyPortal() {
 
     const handleWheel = (event: globalThis.WheelEvent) => {
       if (!shell.matches(":hover")) return;
-      if (event.deltaY <= 0 && progressRef.current === 0) return;
+      const zoomDelta = -event.deltaY;
+      if (zoomDelta <= 0 && progressRef.current === 0) return;
 
       event.preventDefault();
       const nextProgress = Math.max(
         0,
-        Math.min(1, progressRef.current + event.deltaY / PORTAL_ZOOM_DISTANCE),
+        Math.min(1, progressRef.current + zoomDelta / PORTAL_ZOOM_DISTANCE),
       );
       progressRef.current = nextProgress;
       setProgress(nextProgress);
