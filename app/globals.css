@@ -254,7 +254,7 @@ body { font-family: var(--font-sans); }
 .planet-float { animation: planet-float 7s ease-in-out infinite; }
 .planet-spin { animation: planet-spin 12s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .planet-float, .planet-spin { animation: none; } }
-.galaxy-portal {
+.galaxy-portal-shell {
   position: fixed;
   top: 50%;
   right: max(1.5rem, calc((100vw - 72rem) / 2 + 2rem));
@@ -262,8 +262,29 @@ body { font-family: var(--font-sans); }
   width: clamp(4.5rem, 18vw, 15rem);
   aspect-ratio: 1;
   pointer-events: none;
+  transform: translateY(-50%);
+  will-change: opacity;
+}
+.galaxy-portal {
+  position: absolute;
+  inset: 0;
   transform-origin: center;
-  will-change: transform, opacity;
+  will-change: transform;
+}
+.galaxy-portal-label {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 50%;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--card) 65%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 .galaxy-nebula {
   position: absolute;
@@ -318,7 +339,8 @@ body { font-family: var(--font-sans); }
 @keyframes galaxy-orbit { to { rotate: 360deg; } }
 @keyframes galaxy-twinkle { to { opacity: 0.25; scale: 0.7; } }
 @media (prefers-reduced-motion: reduce) {
-  .galaxy-portal { transform: translateY(-50%) !important; opacity: 0.75 !important; }
+  .galaxy-portal-shell { opacity: 0.75 !important; }
+  .galaxy-portal { transform: none !important; }
   .galaxy-orbit-near, .galaxy-orbit-far, .galaxy-star { animation: none; }
 }
 .sun { background: radial-gradient(circle at 60% 45%, oklch(0.95 0.12 85), oklch(0.78 0.2 55) 35%, oklch(0.6 0.22 35) 75%, oklch(0.45 0.18 30) 100%); box-shadow: 0 0 80px 10px oklch(0.8 0.17 70 / 0.45), 0 0 200px 40px oklch(0.7 0.18 50 / 0.2); animation: sun-pulse 6s ease-in-out infinite; }

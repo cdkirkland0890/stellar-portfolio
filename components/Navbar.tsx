@@ -4,28 +4,41 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About Me", href: "#about" },
-  { name: "Contact", href: "#contact" },
+const homeNavLinks = [
+  { name: "Home", href: "#home", target: "#home" },
+  { name: "About Me", href: "/about", target: null },
+  { name: "Contact", href: "#contact", target: "#contact" },
+];
+
+const aboutNavLinks = [
+  { name: "Home", href: "/#home", target: null },
+  { name: "About Me", href: "#about", target: "#about" },
+  { name: "Contact", href: "/#contact", target: null },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(pathname === "/about" ? 1 : 0);
 
   const sliderIndex = hoveredIndex ?? activeIndex;
+  const navLinks = pathname === "/about" ? aboutNavLinks : homeNavLinks;
 
   useEffect(() => {
     const handleScroll = () => {
       setIsVisible(window.scrollY > 80);
 
+      if (pathname === "/about") {
+        setActiveIndex(1);
+        return;
+      }
+
       const marker = Math.min(280, window.innerHeight * 0.35);
       let nextActiveIndex = 0;
       navLinks.forEach((link, index) => {
-        const section = document.querySelector<HTMLElement>(link.href);
+        if (!link.target) return;
+        const section = document.querySelector<HTMLElement>(link.target);
         if (section && section.getBoundingClientRect().top <= marker) {
           nextActiveIndex = index;
         }
@@ -39,7 +52,7 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
+  }, [navLinks, pathname]);
 
   return (
     <nav

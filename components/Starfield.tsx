@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 
 type Star = { x: number; y: number; z: number; r: number; tw: number };

@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
-import { GalaxyPortal } from "@/components/GalaxyPortal";
+import {
+  GalaxyPortal,
+  PORTAL_SCROLL_THRESHOLD,
+} from "@/components/GalaxyPortal";
 import { Starfield } from "@/components/Starfield";
 import { SolarSystem } from "@/components/SolarSystem";
 
@@ -19,13 +23,36 @@ const projects = [
 ];
 
 export default function Home() {
+  const router = useRouter();
   const [mouse, setMouse] = useState({ x: 50, y: 30 });
   const [scroll, setScroll] = useState(0);
+  const portalEntered = useRef(false);
 
   useEffect(() => {
     const onMove = (e: globalThis.MouseEvent) =>
       setMouse({ x: (e.clientX / window.innerWidth) * 100, y: (e.clientY / window.innerHeight) * 100 });
-    const onScroll = () => setScroll(window.scrollY);
+    let previousScroll = window.scrollY;
+    let initializing = true;
+    const initializeScroll = requestAnimationFrame(() => {
+      previousScroll = window.scrollY;
+      initializing = false;
+    });
+    const onScroll = () => {
+      const currentScroll = window.scrollY;
+      setScroll(currentScroll);
+      if (
+        !initializing &&
+        currentScroll > previousScroll &&
+        currentScroll >= PORTAL_SCROLL_THRESHOLD &&
+        window.location.hash !== "#work" &&
+        window.location.hash !== "#contact" &&
+        !portalEntered.current
+      ) {
+        portalEntered.current = true;
+        router.push("/about");
+      }
+      previousScroll = currentScroll;
+    };
     window.addEventListener("mousemove", onMove);
     window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(
@@ -34,11 +61,12 @@ export default function Home() {
     );
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     return () => {
+      cancelAnimationFrame(initializeScroll);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("scroll", onScroll);
       io.disconnect();
     };
-  }, []);
+  }, [router]);
 
   const docH = typeof document === "undefined" ? 1 : Math.max(1, document.body.scrollHeight - window.innerHeight);
 
@@ -63,7 +91,7 @@ export default function Home() {
             className="flex items-center gap-3 text-xs text-muted-foreground sm:gap-6 sm:text-sm"
           >
             <a href="#home" className="whitespace-nowrap transition-colors hover:text-foreground">Home</a>
-            <a href="#about" className="whitespace-nowrap transition-colors hover:text-foreground">About</a>
+            <a href="/about" className="whitespace-nowrap transition-colors hover:text-foreground">About</a>
             <a href="#contact" className="whitespace-nowrap transition-colors hover:text-foreground">Contact</a>
           </nav>
         </div>
@@ -89,24 +117,6 @@ export default function Home() {
         </div>
         <SolarSystem projects={projects} />
       </main>
-
-      <section id="about" className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-6 pb-20">
-        <div className="reveal rounded-[2.5rem] border border-border/60 bg-card/50 p-10 backdrop-blur-xl sm:p-14">
-          <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-            <div>
-              <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground">About me</h2>
-              <p className="mt-5 max-w-xl text-xl font-light leading-relaxed sm:text-2xl">
-                Thoughtful, distinctive websites shaped around the people and ideas behind them.
-              </p>
-            </div>
-            <ul className="space-y-4 text-sm">
-              <li>08 projects completed</li>
-              <li>03 clients</li>
-              <li>Designing for the web since 2025</li>
-            </ul>
-          </div>
-        </div>
-      </section>
 
       <footer id="contact" className="relative z-10 mx-auto max-w-6xl px-6 pb-10">
         <div className="reveal rounded-[2.5rem] border border-border/60 bg-card/50 p-10 backdrop-blur-xl sm:p-14">
