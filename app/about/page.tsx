@@ -42,11 +42,11 @@ export default function AboutPage() {
           <p className="text-xs uppercase tracking-[0.25em] text-primary">
             Beyond the orbit
           </p>
-          <h1 className="mt-5 text-5xl font-light tracking-tight sm:text-7xl">
-            About <span className="text-gradient">me.</span>
-          </h1>
-          <div className="mt-10 grid gap-12 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+          <div className="mt-5 grid gap-12 md:grid-cols-[1.2fr_0.8fr] md:items-start">
             <div>
+              <h1 className="text-5xl font-light tracking-tight sm:text-7xl">
+                About <span className="text-gradient">me.</span>
+              </h1>
               <p className="max-w-2xl text-xl font-light leading-relaxed text-muted-foreground sm:text-2xl">
                 Thoughtful, distinctive websites shaped around the people and
                 ideas behind them.
