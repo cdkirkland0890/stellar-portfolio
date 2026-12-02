@@ -1,12 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
-import {
-  GalaxyPortal,
-  PORTAL_SCROLL_THRESHOLD,
-} from "@/components/GalaxyPortal";
+import { GalaxyPortal } from "@/components/GalaxyPortal";
 import { Starfield } from "@/components/Starfield";
 import { SolarSystem } from "@/components/SolarSystem";
 
@@ -23,36 +19,13 @@ const projects = [
 ];
 
 export default function Home() {
-  const router = useRouter();
   const [mouse, setMouse] = useState({ x: 50, y: 30 });
   const [scroll, setScroll] = useState(0);
-  const portalEntered = useRef(false);
 
   useEffect(() => {
     const onMove = (e: globalThis.MouseEvent) =>
       setMouse({ x: (e.clientX / window.innerWidth) * 100, y: (e.clientY / window.innerHeight) * 100 });
-    let previousScroll = window.scrollY;
-    let initializing = true;
-    const initializeScroll = requestAnimationFrame(() => {
-      previousScroll = window.scrollY;
-      initializing = false;
-    });
-    const onScroll = () => {
-      const currentScroll = window.scrollY;
-      setScroll(currentScroll);
-      if (
-        !initializing &&
-        currentScroll > previousScroll &&
-        currentScroll >= PORTAL_SCROLL_THRESHOLD &&
-        window.location.hash !== "#work" &&
-        window.location.hash !== "#contact" &&
-        !portalEntered.current
-      ) {
-        portalEntered.current = true;
-        router.push("/about");
-      }
-      previousScroll = currentScroll;
-    };
+    const onScroll = () => setScroll(window.scrollY);
     window.addEventListener("mousemove", onMove);
     window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(
@@ -61,12 +34,11 @@ export default function Home() {
     );
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     return () => {
-      cancelAnimationFrame(initializeScroll);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("scroll", onScroll);
       io.disconnect();
     };
-  }, [router]);
+  }, []);
 
   const docH = typeof document === "undefined" ? 1 : Math.max(1, document.body.scrollHeight - window.innerHeight);
 
@@ -75,7 +47,7 @@ export default function Home() {
       <Starfield />
       <Navbar />
       <div className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-gradient-primary" style={{ transform: `scaleX(${scroll / docH})` }} />
-      <GalaxyPortal scroll={scroll} />
+      <GalaxyPortal />
       <div
         className="pointer-events-none fixed inset-0 -z-0 transition-[background] duration-500"
         style={{ background: `radial-gradient(600px circle at ${mouse.x}% ${mouse.y}%, var(--glow), transparent 60%)` }}
